@@ -100,7 +100,10 @@
           <span class="text-champagne text-sm" aria-hidden="true">✨</span>
           <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight truncate">Parigi Natale 2026</h1>
         </div>
-        <p class="text-[11px] text-slate-300 truncate">7–9 Dicembre • Guida Interattiva (Orly)</p>
+        <div class="flex items-center gap-2 mt-0.5">
+          <p class="text-[11px] text-slate-300 truncate">7–9 Dic 2026 • Orly</p>
+          <span id="header-progress-badge" class="inline-flex items-center bg-white/15 text-champagne text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">0/15 tappe</span>
+        </div>
       </div>
       <a
         href="https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel+du+Levant,+18+Rue+de+la+Harpe,+75005+Paris&travelmode=transit"
@@ -113,20 +116,23 @@
       </a>
     </div>
 
-    <!-- Sticky 4-Tab Bar -->
+    <!-- Sticky 5-Tab Bar -->
     <nav class="bg-white/95 backdrop-blur border-b border-sand text-parisian" aria-label="Navigazione giorni">
-      <div class="max-w-2xl mx-auto flex overflow-x-auto no-scrollbar px-2 py-1.5 gap-1.5" id="tab-bar">
-        <button data-tab="day1" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
-          Giorno 1 <span class="block text-[10px] font-normal opacity-80">7 Dic</span>
+      <div class="max-w-2xl mx-auto flex overflow-x-auto no-scrollbar px-2 py-1.5 gap-1" id="tab-bar">
+        <button data-tab="day1" class="tab-btn flex-1 min-w-[78px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 1 <span class="block text-[10px] font-normal opacity-80">Lun 7 Dic</span>
         </button>
-        <button data-tab="day2" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
-          Giorno 2 <span class="block text-[10px] font-normal opacity-80">8 Dic</span>
+        <button data-tab="day2" class="tab-btn flex-1 min-w-[78px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 2 <span class="block text-[10px] font-normal opacity-80">Mar 8 Dic</span>
         </button>
-        <button data-tab="day3" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
-          Giorno 3 <span class="block text-[10px] font-normal opacity-80">9 Dic</span>
+        <button data-tab="day3" class="tab-btn flex-1 min-w-[78px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 3 <span class="block text-[10px] font-normal opacity-80">Mer 9 Dic</span>
         </button>
-        <button data-tab="info" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
-          Orly &amp; Mezzi <span class="block text-[10px] font-normal opacity-80">Pass &amp; Voli</span>
+        <button data-tab="info" class="tab-btn flex-1 min-w-[84px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Info &amp; Mezzi <span class="block text-[10px] font-normal opacity-80">Orly &amp; Pass</span>
+        </button>
+        <button data-tab="frasario" class="tab-btn flex-1 min-w-[84px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          🇫🇷 Frasario <span class="block text-[10px] font-normal opacity-80">Audio &amp; Utili</span>
         </button>
       </div>
     </nav>
@@ -619,39 +625,284 @@
     ];
 
     // =========================================================================
+    // 3B. FRENCH PHRASEBOOK DATA
+    // =========================================================================
+    const PHRASE_CATEGORIES = [
+      { id: 'all', label: 'Tutte' },
+      { id: 'cortesia', label: '👋 Cortesia' },
+      { id: 'aeroporto', label: '✈️ Aeroporto & Metro' },
+      { id: 'hotel', label: '🏨 Hotel' },
+      { id: 'ristorante', label: '🍽️ Ristorante & Cibo' },
+      { id: 'indicazioni', label: '🗺️ Indicazioni' },
+      { id: 'shopping', label: '🛍️ Shopping' },
+    ];
+
+    const PHRASEBOOK = [
+      // Cortesia & Base
+      {
+        cat: 'cortesia',
+        fr: 'Bonjour !',
+        it: 'Buongiorno!',
+        phonetic: 'Bon-jùr',
+        tip: 'Fondamentale dirlo sempre appena si entra in un negozio, ristorante o bar.',
+      },
+      {
+        cat: 'cortesia',
+        fr: 'Bonsoir !',
+        it: 'Buonasera!',
+        phonetic: 'Bon-suàr',
+        tip: 'Si usa al posto di Bonjour a partire dalle 18:00.',
+      },
+      {
+        cat: 'cortesia',
+        fr: 'Excusez-moi, parlez-vous anglais ou italien ?',
+        it: 'Mi scusi, parla inglese o italiano?',
+        phonetic: 'Ex-chiü-zé muà, par-lé vu an-glè u i-ta-lièn?',
+      },
+      {
+        cat: 'cortesia',
+        fr: 'Merci beaucoup, bonne journée !',
+        it: 'Grazie mille, buona giornata!',
+        phonetic: 'Mer-sì bo-kù, bon jur-né!',
+      },
+      {
+        cat: 'cortesia',
+        fr: 'Pardon / Je suis désolé(e).',
+        it: 'Mi scusi / Mi dispiace.',
+        phonetic: 'Par-dòn / Jö süì de-zo-lé',
+      },
+      {
+        cat: 'cortesia',
+        fr: 'Je ne comprends pas, pouvez-vous répéter plus lentement ?',
+        it: 'Non capisco, può ripetere più lentamente?',
+        phonetic: 'Jö nö con-pràn pa, pu-vé vu re-pe-té plü lan-tö-màn?',
+      },
+
+      // Aeroporto & Mezzi
+      {
+        cat: 'aeroporto',
+        fr: "Où est l'accès à la ligne 14 du métro, s'il vous plaît ?",
+        it: "Dov'è l'accesso alla linea 14 della metro, per favore?",
+        phonetic: 'U è l’ak-sè a la lìgn ka-tòrz dü me-trò, sil vu plè?',
+        tip: 'Perfetta appena atterrati a Parigi Orly (ORY).',
+      },
+      {
+        cat: 'aeroporto',
+        fr: "Je voudrais un passe Navigo Semaine, s'il vous plaît.",
+        it: 'Vorrei un pass Navigo Semaine, per favore.',
+        phonetic: 'Jö vu-drè ön pas Na-vi-gò Sö-mèn, sil vu plè',
+      },
+      {
+        cat: 'aeroporto',
+        fr: "Est-ce que ce train va bien à Châtelet / à l'aéroport d'Orly ?",
+        it: "Questo treno va a Châtelet / all'aeroporto di Orly?",
+        phonetic: 'Es-kö sö trän va bièn a Sha-tö-lè / a l’a-e-ro-pòr d’Or-lì?',
+      },
+      {
+        cat: 'aeroporto',
+        fr: 'Quelle est la bonne sortie pour la Tour Eiffel / le Louvre ?',
+        it: "Qual è l'uscita giusta per la Tour Eiffel / il Louvre?",
+        phonetic: 'Kèl è la bon sor-tì pur la Tur E-fèl / lö Luvr?',
+      },
+      {
+        cat: 'aeroporto',
+        fr: 'Mon ticket ne passe pas au portique.',
+        it: 'Il mio biglietto non funziona al tornello.',
+        phonetic: 'Mon ti-kè nö pas pa o por-tìk',
+      },
+
+      // Hotel (Hôtel du Levant)
+      {
+        cat: 'hotel',
+        fr: "Bonjour, j'ai une réservation au nom de...",
+        it: 'Buongiorno, ho una prenotazione a nome di...',
+        phonetic: 'Bon-jùr, j’è ün re-zer-va-siòn o nom dö...',
+      },
+      {
+        cat: 'hotel',
+        fr: 'Pouvons-nous laisser nos bagages à la réception avant le check-in ?',
+        it: 'Possiamo lasciare i bagagli in reception prima del check-in?',
+        phonetic: 'Pu-vòn nu le-sé no ba-gàj a la re-sep-siòn a-vàn lö cek-ìn?',
+        tip: 'Utile la mattina del 7 Dicembre alle 10:30.',
+      },
+      {
+        cat: 'hotel',
+        fr: "À quelle heure est le check-out ? Pouvons-nous laisser les valises jusqu'à 14h30 ?",
+        it: 'A che ora è il check-out? Possiamo lasciare le valigie fino alle 14:30?',
+        phonetic: 'A kèl ör è lö cek-àut? Pu-vòn nu le-sé le va-lìz jü-sk’a ka-tòrz ör trant?',
+        tip: 'Utile la mattina del 9 Dicembre prima di andare da Cédric Grolet.',
+      },
+      {
+        cat: 'hotel',
+        fr: "Quel est le mot de passe du Wi-Fi, s'il vous plaît ?",
+        it: 'Qual è la password del Wi-Fi, per favore?',
+        phonetic: 'Kèl è lö mo dö pas dü Ui-Fì, sil vu plè?',
+      },
+      {
+        cat: 'hotel',
+        fr: "Serait-il possible d'avoir une serviette / un oreiller supplémentaire ?",
+        it: 'Sarebbe possibile avere un asciugamano / un cuscino in più?',
+        phonetic: 'Sö-rè-til po-sìbl d’a-vuàr ün ser-vièt / ön o-re-yé sü-ple-man-tèr?',
+      },
+
+      // Ristorante, Bar & Street Food
+      {
+        cat: 'ristorante',
+        fr: 'Bonsoir, nous avons une réservation pour deux personnes à 19 heures.',
+        it: 'Buonasera, abbiamo una prenotazione per due persone alle 19:00.',
+        phonetic: 'Bon-suàr, nu-z’a-vòn ün re-zer-va-siòn pur dö per-sòn a diz-növ ör',
+        tip: 'Perfetta per Mamie Colette e Les Fondus de la Raclette!',
+      },
+      {
+        cat: 'ristorante',
+        fr: "Bonjour, j'ai une commande Click & Collect à récupérer.",
+        it: 'Buongiorno, ho un ordine Click & Collect da ritirare.',
+        phonetic: 'Bon-jùr, j’è ün co-mànd Klik en Ko-lèkt a re-kü-pe-ré',
+        tip: 'Indispensabile da Cédric Grolet Opéra per saltare la fila!',
+      },
+      {
+        cat: 'ristorante',
+        fr: "Une carafe d'eau, s'il vous plaît.",
+        it: "Una caraffa d'acqua del rubinetto, per favore.",
+        phonetic: 'Ün ka-ràf d’o, sil vu plè',
+        tip: 'GRATIS per legge in tutti i ristoranti di Parigi!',
+      },
+      {
+        cat: 'ristorante',
+        fr: "Je voudrais une crêpe au Nutella / un vin chaud / une baguette jambon-beurre, s'il vous plaît.",
+        it: 'Vorrei una crêpe alla Nutella / un vin brulé / una baguette prosciutto e burro, per favore.',
+        phonetic: 'Jö vu-drè ün krèp o Nü-te-là / ön vän sho / ün ba-gèt jan-bòn bör, sil vu plè',
+      },
+      {
+        cat: 'ristorante',
+        fr: "Qu'est-ce que vous nous conseillez ?",
+        it: 'Cosa ci consiglia?',
+        phonetic: 'Kès-kö vu nu con-se-yé?',
+      },
+      {
+        cat: 'ristorante',
+        fr: "L'addition, s'il vous plaît. On peut payer par carte ?",
+        it: 'Il conto, per favore. Possiamo pagare con la carta?',
+        phonetic: 'L’a-di-siòn, sil vu plè. On pö pe-yé par kart?',
+      },
+      {
+        cat: 'ristorante',
+        fr: "C'était délicieux, merci beaucoup !",
+        it: 'Era delizioso, grazie mille!',
+        phonetic: 'Se-tè de-li-siö, mer-sì bo-kù!',
+      },
+      {
+        cat: 'ristorante',
+        fr: "Où sont les toilettes, s'il vous plaît ?",
+        it: 'Dove sono i bagni, per favore?',
+        phonetic: 'U son le tua-lèt, sil vu plè?',
+      },
+
+      // Indicazioni & Città
+      {
+        cat: 'indicazioni',
+        fr: "Excusez-moi, où se trouve l'embarcadère des Bateaux Parisiens ?",
+        it: "Mi scusi, dov'è l'imbarco dei Bateaux Parisiens?",
+        phonetic: 'Ex-chiü-zé muà, u sö truv l’an-bar-ka-dèr de Ba-tò Pa-ri-zièn?',
+      },
+      {
+        cat: 'indicazioni',
+        fr: "C'est loin à pied d'ici ?",
+        it: 'È lontano a piedi da qui?',
+        phonetic: 'Sè luèn a piè d’i-sì?',
+      },
+      {
+        cat: 'indicazioni',
+        fr: "Pouvez-vous nous prendre en photo, s'il vous plaît ?",
+        it: 'Può farci una foto, per favore?',
+        phonetic: 'Pu-vé vu nu prandr an fo-tò, sil vu plè?',
+      },
+      {
+        cat: 'indicazioni',
+        fr: 'À quelle heure commence le spectacle lumineux ?',
+        it: 'A che ora inizia lo spettacolo di luci?',
+        phonetic: 'A kèl ör co-màns lö spek-tàkl lü-mi-nö?',
+      },
+
+      // Shopping & Souvenir
+      {
+        cat: 'shopping',
+        fr: 'Bonjour, je regarde juste, merci.',
+        it: "Buongiorno, sto solo dando un'occhiata, grazie.",
+        phonetic: 'Bon-jùr, jö rö-gàrd jüst, mer-sì',
+      },
+      {
+        cat: 'shopping',
+        fr: "Combien coûte ceci, s'il vous plaît ?",
+        it: 'Quanto costa questo, per favore?',
+        phonetic: 'Con-bièn kut sö-sì, sil vu plè?',
+      },
+      {
+        cat: 'shopping',
+        fr: 'Avez-vous ceci dans une autre taille / couleur ?',
+        it: "Ha questo in un'altra taglia / colore?",
+        phonetic: 'A-vé vu sö-sì dan-z’ün otr tày / ku-lör?',
+      },
+      {
+        cat: 'shopping',
+        fr: "Puis-je avoir un sac, s'il vous plaît ?",
+        it: 'Posso avere una busta, per favore?',
+        phonetic: 'Püì-j a-vuàr ön sak, sil vu plè?',
+      },
+      {
+        cat: 'shopping',
+        fr: 'Je voudrais une boîte de macarons à emporter.',
+        it: 'Vorrei una scatola di macarons da asporto.',
+        phonetic: 'Jö vu-drè ün buàt dö ma-ka-ròn a an-por-té',
+        tip: 'Perfetta da Pierre Hermé a Saint-Germain!',
+      },
+    ];
+
+    // =========================================================================
     // 4. STATE MANAGEMENT (localStorage)
     // =========================================================================
-    let activeTab = localStorage.getItem('parigi2026_orly_tab') || 'day1';
-    let doneStops = {};
-    let checklistState = {};
+    let activeTab = 'day1';
+    try {
+      activeTab = localStorage.getItem('parigi2026_orly_tab') || 'day1';
+    } catch (e) {}
 
+    let doneStops = {};
     try {
       doneStops = JSON.parse(localStorage.getItem('parigi2026_orly_done') || '{}');
     } catch (e) {
-      checklistState = { 'chk-raclette': true, 'chk-senna': true };
+      doneStops = {};
     }
 
+    let checklistState = {};
     try {
-      const savedChk = localStorage.getItem('parigi2026_orly_checklist');
-      if (savedChk) {
-        checklistState = JSON.parse(savedChk);
+      const savedChecklist = localStorage.getItem('parigi2026_orly_checklist');
+      if (savedChecklist) {
+        checklistState = JSON.parse(savedChecklist);
       } else {
         PRE_TRIP_CHECKLIST.forEach((item) => {
           if (item.defaultChecked) checklistState[item.id] = true;
         });
       }
     } catch (e) {
-      checklistState = { 'chk-raclette': true };
+      PRE_TRIP_CHECKLIST.forEach((item) => {
+        if (item.defaultChecked) checklistState[item.id] = true;
+      });
     }
 
     function saveDoneStops() {
-      try { localStorage.setItem('parigi2026_orly_done', JSON.stringify(doneStops)); } catch (e) {}
+      try {
+        localStorage.setItem('parigi2026_orly_done', JSON.stringify(doneStops));
+      } catch (e) {}
     }
 
     function saveChecklist() {
-      try { localStorage.setItem('parigi2026_orly_checklist', JSON.stringify(checklistState)); } catch (e) {}
+      try {
+        localStorage.setItem('parigi2026_orly_checklist', JSON.stringify(checklistState));
+      } catch (e) {}
     }
 
+    let phraseCategory = 'all';
+    let phraseQuery = '';
     let toastTimer;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -665,258 +916,399 @@
       }, 1800);
     }
 
+    function speakFrench(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio non supportato su questo browser');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'fr-FR';
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const frVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('fr'));
+        if (frVoice) utter.voice = frVoice;
+        window.speechSynthesis.speak(utter);
+        showToast('🔊 Riproduzione audio francese...');
+      } catch (e) {
+        showToast('Impossibile riprodurre audio');
+      }
+    }
+
+    function copyPhrase(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Frase copiata negli appunti!');
+      } catch (e) {
+        showToast('Impossibile copiare la frase');
+      }
+    }
+
+    function updateHeaderProgress() {
+      const allStops = [...ITINERARY.day1.stops, ...ITINERARY.day2.stops, ...ITINERARY.day3.stops];
+      const doneCount = allStops.filter((s) => doneStops[s.id]).length;
+      const badgeEl = document.getElementById('header-progress-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `✓ ${doneCount}/${allStops.length} tappe`;
+      }
+    }
+
     // =========================================================================
     // 5. UI COMPONENTS
     // =========================================================================
-    function renderLightsBanner() {
-      return `
-        <section class="mb-5 rounded-2xl bg-gradient-to-br from-parisian via-[#233761] to-parisian text-white p-4 shadow-md border border-champagne/40">
-          <div class="flex items-center gap-2 mb-2.5">
-            <span class="text-lg">✨</span>
-            <h3 class="font-serif text-base font-bold text-champagne tracking-wide">Orari Spettacoli Luci (GRATIS)</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
-              <div class="font-bold text-champagne mb-1">🗼 Tour Eiffel (Scintillio)</div>
-              <p class="text-slate-100 leading-relaxed">Accensione al crepuscolo (~17:00). Scintillio di <strong>5 min</strong> allo scoccare di ogni ora: <strong>17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00</strong>.</p>
-            </div>
-            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
-              <div class="font-bold text-champagne mb-1">❄️ Dior 30 Montaigne</div>
-              <p class="text-slate-100 leading-relaxed">Show animato di luci e musica <strong>ogni 15 minuti</strong> dalle <strong>17:00 alle 22:00</strong> (es. 18:15, 18:30...).</p>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
     function renderCostBadge(cost) {
       if (!cost) return '';
       if (cost.type === 'booked') {
-        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow-sm">${cost.label}</span>`;
+        return `<span class="inline-flex items-center text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full">${cost.label}</span>`;
       }
-      if (cost.type === 'free') {
-        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${cost.label}</span>`;
+      if (cost.type === 'paid') {
+        return `<span class="inline-flex items-center text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full">${cost.label}</span>`;
       }
-      return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">${cost.label}</span>`;
+      return `<span class="inline-flex items-center text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">${cost.label}</span>`;
+    }
+
+    function renderLightsBanner() {
+      return `
+        <div class="bg-parisian text-white rounded-2xl p-4 mb-5 shadow-md border border-champagne/40">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-champagne text-base">✨</span>
+            <h3 class="font-serif text-sm sm:text-base font-bold text-champagne">Orari Spettacoli di Luci (Dicembre — GRATIS)</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <p class="font-bold text-white mb-0.5">🗼 Tour Eiffel (Scintillio)</p>
+              <p><strong>5 min</strong> allo scoccare di ogni ora: <strong>17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00</strong>.</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <p class="font-bold text-white mb-0.5">💎 Dior 30 Avenue Montaigne</p>
+              <p>Show luci &amp; musica <strong>ogni 15 minuti</strong> dalle <strong>17:00 alle 22:00</strong> (es. 17:45, 18:00, 18:15).</p>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderStopCard(stop) {
       const isDone = !!doneStops[stop.id];
-      const extraChips = stop.extraMaps
-        ? `<div class="mt-2.5 flex flex-wrap gap-1.5">
-            ${stop.extraMaps
-              .map(
-                (m) => `
-              <a href="${mapsSearchUrl(m.q)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 text-[11px] font-medium bg-cream hover:bg-sand/60 text-parisian border border-sand px-2.5 py-1.5 rounded-lg transition">
-                <span>📍</span><span>${m.name}</span>
-              </a>`
-              )
-              .join('')}
-           </div>`
-        : '';
-
       return `
-        <article class="stop-card ${isDone ? 'is-done' : ''} bg-white rounded-2xl border border-sand shadow-sm overflow-hidden mb-5 transition-all" data-stop-id="${stop.id}">
-          <!-- Top Bar: Time & Done Toggle -->
-          <div class="bg-[#F8F5F0] border-b border-sand/80 px-4 py-2.5 flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1 bg-parisian text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-              🕒 ${stop.time}
-            </span>
-            <label class="inline-flex items-center gap-1.5 bg-white text-parisian text-xs font-semibold px-3 py-1.5 rounded-full border border-sand shadow-sm cursor-pointer select-none active:scale-95 transition">
-              <input type="checkbox" class="stop-checkbox w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="${stop.id}" ${isDone ? 'checked' : ''} />
+        <article class="stop-card bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 transition ${isDone ? 'is-done' : ''}">
+          <!-- Top Row: Time + Done Checkbox -->
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center bg-parisian text-white text-xs font-bold px-2.5 py-1 rounded-lg">${stop.time}</span>
+              ${renderCostBadge(stop.cost)}
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none shrink-0 bg-cream border border-sand px-2.5 py-1 rounded-lg hover:bg-sand/40 transition">
+              <input type="checkbox" class="stop-checkbox w-4 h-4 accent-emerald-600 rounded" data-id="${stop.id}" ${isDone ? 'checked' : ''} />
               <span>Fatto</span>
             </label>
           </div>
 
-          <!-- Card Body -->
-          <div class="p-4 sm:p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-              <h3 class="stop-title font-serif text-lg sm:text-xl font-bold text-parisian leading-snug">${stop.title}</h3>
-              ${renderCostBadge(stop.cost)}
-            </div>
-            ${stop.address ? `<p class="text-xs text-slate-500 mb-3">📌 ${stop.address}</p>` : ''}
+          <!-- Title & Address -->
+          <h3 class="stop-title font-serif text-lg sm:text-xl font-bold text-parisian leading-snug mb-1">${stop.title}</h3>
+          ${stop.address ? `<p class="text-xs text-slate-500 mb-3">📍 ${stop.address}</p>` : '<div class="mb-2.5"></div>'}
 
-            <!-- Red Alert (Cédric Grolet) -->
-            ${
-              stop.alertRed
-                ? `<div class="bg-rose-50 border-2 border-rose-400 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-rose-900 leading-relaxed">${stop.alertRed}</div>`
-                : ''
-            }
+          <!-- Urgent Alert (if any) -->
+          ${stop.alertRed ? `<div class="bg-rose-50 border border-rose-300 text-rose-900 rounded-xl p-3 text-xs sm:text-sm mb-3 leading-relaxed">${stop.alertRed}</div>` : ''}
 
-            <!-- Transport Box -->
-            <div class="bg-[#F5F7FA] border border-slate-200/90 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-parisian/70 mb-1">Mezzi &amp; Spostamento</div>
-              <div>${stop.transport}</div>
-            </div>
+          <!-- Transport Box -->
+          ${stop.transport ? `<div class="bg-[#F6F3ED] border border-sand rounded-xl p-3 text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">${stop.transport}</div>` : ''}
 
-            <!-- Golden Highlight (Lights) -->
-            ${
-              stop.highlight
-                ? `<div class="bg-amber-50 border border-champagne/60 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-parisian leading-relaxed">${stop.highlight}</div>`
-                : ''
-            }
-
-            <!-- Details -->
-            <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              ${stop.see ? `<div><span class="font-bold text-parisian">👀 Cosa vedere:</span> ${stop.see}</div>` : ''}
-              ${stop.hiddenGems ? `<div class="bg-cream border border-sand rounded-xl p-2.5"><span class="font-bold text-parisian">💎 Hidden Gems:</span> ${stop.hiddenGems}</div>` : ''}
-              ${stop.curiosity ? `<div><span class="font-bold text-parisian">💡 Curiosità:</span> ${stop.curiosity}</div>` : ''}
-              ${stop.food ? `<div class="bg-[#FFFDF8] border border-champagne/40 rounded-xl p-2.5"><span class="font-bold text-parisian">🍽️ Cosa mangiare / ordinare:</span> ${stop.food}</div>` : ''}
-            </div>
-
-            <!-- Primary Google Maps Buttons -->
-            <div class="mt-4 pt-3.5 border-t border-sand/80 grid grid-cols-2 gap-2">
-              <a
-                href="${mapsSearchUrl(stop.primaryMap)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-center gap-1.5 bg-parisian hover:bg-[#263b66] active:scale-95 text-white font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition shadow-sm"
-              >
-                <span>📍</span>
-                <span>Apri in Maps</span>
-              </a>
-              <a
-                href="${mapsDirUrl(stop.primaryMap)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-center gap-1.5 bg-white hover:bg-cream active:scale-95 text-parisian font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-parisian/25 transition"
-              >
-                <span>🚇</span>
-                <span>Indicazioni</span>
-              </a>
-            </div>
-            ${extraChips}
+          <!-- Details -->
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+            ${stop.see ? `<p><span class="font-bold text-parisian">👀 Cosa vedere:</span> ${stop.see}</p>` : ''}
+            ${stop.highlight ? `<div class="bg-amber-50/80 border border-champagne/40 rounded-xl p-3 text-parisian">${stop.highlight}</div>` : ''}
+            ${stop.hiddenGems ? `<p><span class="font-bold text-parisian">💎 Hidden Gems:</span> ${stop.hiddenGems}</p>` : ''}
+            ${stop.curiosity ? `<p><span class="font-bold text-parisian">💡 Curiosità:</span> ${stop.curiosity}</p>` : ''}
+            ${stop.food ? `<p><span class="font-bold text-parisian">🍽️ Cibo &amp; Consigli:</span> ${stop.food}</p>` : ''}
           </div>
+
+          <!-- Primary Google Maps Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              href="${mapsSearchUrl(stop.primaryMap)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 bg-parisian hover:bg-[#263b66] active:scale-95 text-white font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition shadow-sm"
+            >
+              <span>📍</span>
+              <span>Apri in Maps</span>
+            </a>
+            <a
+              href="${mapsDirUrl(stop.primaryMap)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 bg-champagne hover:bg-[#b5892f] active:scale-95 text-parisian font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition shadow-sm"
+            >
+              <span>🚇</span>
+              <span>Indicazioni</span>
+            </a>
+          </div>
+
+          <!-- Extra Quick Maps Pills -->
+          ${
+            stop.extraMaps && stop.extraMaps.length
+              ? `
+                <div class="mt-3 pt-3 border-t border-sand/80">
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-2">Link rapidi Maps in zona</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${stop.extraMaps
+                      .map(
+                        (m) => `
+                          <a
+                            href="${mapsSearchUrl(m.q)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium bg-cream hover:bg-sand/60 text-parisian border border-sand px-2.5 py-1 rounded-full transition"
+                          >
+                            <span>📌</span>
+                            <span>${m.name}</span>
+                          </a>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              `
+              : ''
+          }
         </article>
       `;
     }
 
     function renderDayView(dayKey) {
       const day = ITINERARY[dayKey];
+      if (!day) return '';
       const total = day.stops.length;
       const completed = day.stops.filter((s) => doneStops[s.id]).length;
-      const pct = Math.round((completed / total) * 100);
+      const pct = total ? Math.round((completed / total) * 100) : 0;
 
       return `
         ${day.svg}
 
-        <!-- Progress Bar -->
-        <div class="mb-5 bg-white rounded-2xl border border-sand p-3.5 shadow-sm">
-          <div class="flex items-center justify-between text-xs mb-2">
-            <span class="font-bold text-parisian">Avanzamento giornata</span>
-            <span class="font-bold text-champagne">${completed} / ${total} tappe (${pct}%)</span>
+        <!-- Day Progress Bar -->
+        <div class="bg-white rounded-2xl border border-sand p-3.5 mb-5 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-parisian mb-1.5">
+            <span>Progresso ${day.title}</span>
+            <span>${completed}/${total} tappe (${pct}%)</span>
           </div>
-          <div class="w-full h-2.5 bg-sand/70 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-parisian to-champagne rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          <div class="w-full h-2 bg-sand/70 rounded-full overflow-hidden">
+            <div class="h-full bg-champagne rounded-full transition-all duration-300" style="width: ${pct}%"></div>
           </div>
         </div>
 
         ${day.showLightsBanner ? renderLightsBanner() : ''}
 
-        <!-- Stops -->
-        <div>
-          ${day.stops.map(renderStopCard).join('')}
+        <!-- Timeline Cards -->
+        <div class="space-y-4">
+          ${day.stops.map((stop) => renderStopCard(stop)).join('')}
         </div>
       `;
     }
 
     function renderInfoView() {
       return `
-        <div class="mb-5">
-          <h2 class="font-serif text-2xl font-bold text-parisian">Orly, Mezzi &amp; Checklist</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Voli su Parigi Orly (ORY), Metro 14 e Pass Navigo</p>
+        <div class="mb-4">
+          <h2 class="font-serif text-2xl font-bold text-parisian">Info Pratiche, Orly &amp; Pass</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Tutto quello che ti serve per muoverti senza stress dal 7 al 9 Dicembre</p>
         </div>
 
-        <!-- Card 1: Voli (Solo Orly) & Hotel -->
-        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
-          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
-            <span>✈️</span> Voli (Parigi Orly — ORY) &amp; Hotel
-          </h3>
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="space-y-4">
+          <!-- Card 1: Voli & Hotel -->
+          <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
+            <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+              <span>✈️</span> Voli (Orly ORY) &amp; Hotel
+            </h3>
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
               <div class="bg-cream border border-sand rounded-xl p-3">
-                <div class="text-[11px] font-bold uppercase text-champagne mb-0.5">Andata • Wizz Air</div>
-                <div class="font-bold text-parisian">Lunedì 7 Dicembre</div>
-                <div class="text-slate-600">07:15 → 09:05 (Parigi Orly - ORY)</div>
+                <p class="font-bold text-parisian">Andata — Lunedì 7 Dicembre (Wizz Air)</p>
+                <p>Partenza <strong>07:15</strong> → Arrivo a <strong>Parigi Orly (ORY)</strong> alle <strong>09:05</strong></p>
               </div>
               <div class="bg-cream border border-sand rounded-xl p-3">
-                <div class="text-[11px] font-bold uppercase text-champagne mb-0.5">Ritorno • EasyJet</div>
-                <div class="font-bold text-parisian">Mercoledì 9 Dicembre</div>
-                <div class="text-slate-600">17:40 → 19:40 (Parigi Orly - ORY)</div>
+                <p class="font-bold text-parisian">Ritorno — Mercoledì 9 Dicembre (EasyJet)</p>
+                <p>Partenza da <strong>Parigi Orly (ORY)</strong> alle <strong>17:40</strong> → Arrivo <strong>19:40</strong></p>
+              </div>
+              <div class="bg-cream border border-sand rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-parisian">🏨 Hôtel du Levant</p>
+                  <p class="text-xs text-slate-600">18 Rue de la Harpe, 75005 Paris (Quartiere Latino)</p>
+                </div>
+                <a
+                  href="${mapsSearchUrl('Hôtel du Levant, 18 Rue de la Harpe, 75005 Paris')}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 bg-parisian text-white text-xs font-semibold px-3 py-2 rounded-xl"
+                >
+                  Maps
+                </a>
               </div>
             </div>
-            <div class="bg-[#F5F7FA] border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="font-bold text-parisian">🏨 Hôtel du Levant</div>
-                <div class="text-slate-600">18 Rue de la Harpe, 75005 Paris</div>
-                <div class="text-xs text-slate-500 mt-0.5">Quartiere Latino • Vicino Châtelet &amp; Saint-Michel</div>
-              </div>
-              <a
-                href="${mapsDirUrl('Hôtel du Levant, 18 Rue de la Harpe, 75005 Paris')}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-parisian text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm shrink-0"
+          </section>
+
+          <!-- Card 2: Transfer Orly <-> Hotel -->
+          <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
+            <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+              <span>🚇</span> Transfer Aeroporto Orly ↔ Hotel
+            </h3>
+            <div class="bg-[#F6F3ED] border border-sand rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+              <p><strong>La linea migliore è la ${badge('M14')} (viola, automatica e diretta):</strong></p>
+              <p>• <strong>Andata (7 Dic):</strong> Da <strong>Aéroport d’Orly</strong> sali sulla ${badge('M14')} (dir. Saint-Denis Pleyel) fino a <strong>Châtelet</strong> in soli <strong>25 minuti</strong> (zero cambi). Da lì <strong>8 min a piedi</strong> attraversando la Senna (oppure 1 fermata di ${badge('M4')} fino a <em>Saint-Michel</em>).</p>
+              <p>• <strong>Ritorno (9 Dic):</strong> Ritiro bagagli alle <strong>14:30</strong>, poi ${badge('M14')} da <strong>Châtelet</strong> (dir. Aéroport d’Orly) → arrivi al terminal intorno alle <strong>15:10</strong> con larghissimo anticipo per il volo delle 17:40.</p>
+            </div>
+          </section>
+
+          <!-- Card 3: Pass Metro -->
+          <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
+            <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+              <span>🎫</span> Pass Consigliato: Navigo Semaine
+            </h3>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+              <p>Poiché arrivi <strong>lunedì 7 dicembre</strong>, hai il tempismo perfetto per il <strong>Navigo Semaine (Zone 1–5)</strong>:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Costo:</strong> <strong>32,40€</strong> (contro i 63,80€ del Paris Visite 3 giorni!).</li>
+                <li><strong>Cosa copre:</strong> Viaggi illimitati su tutte le Metro, RER, Bus e Tram di Parigi + <strong>${badge('M14')} da/per Orly inclusa al 100%</strong>.</li>
+                <li><strong>Come farlo:</strong> Caricalo direttamente su <strong>Apple Wallet</strong> o sull’app <strong>Île-de-France Mobilités</strong> (Android/iOS) usando lo smartphone ai tornelli senza fare code.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Card 4: Orari Luci -->
+          ${renderLightsBanner()}
+
+          <!-- Card 5: Checklist Prenotazioni -->
+          <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
+            <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+              <span>✅</span> Checklist Prenotazioni
+            </h3>
+            <div class="space-y-2.5">
+              ${PRE_TRIP_CHECKLIST.map((item) => {
+                const checked = !!checklistState[item.id];
+                return `
+                  <label class="flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-cream border-sand'} cursor-pointer select-none transition">
+                    <input type="checkbox" class="pre-checkbox mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0" data-chk-id="${item.id}" ${checked ? 'checked' : ''} />
+                    <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-500' : 'text-parisian font-medium'}">${item.label}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderPhrasebookView() {
+      const q = phraseQuery.trim().toLowerCase();
+      const filtered = PHRASEBOOK.filter((p) => {
+        const matchCat = phraseCategory === 'all' || p.cat === phraseCategory;
+        const matchQuery =
+          !q ||
+          p.fr.toLowerCase().includes(q) ||
+          p.it.toLowerCase().includes(q) ||
+          p.phonetic.toLowerCase().includes(q) ||
+          (p.tip && p.tip.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      const catLabelMap = {};
+      PHRASE_CATEGORIES.forEach((c) => {
+        catLabelMap[c.id] = c.label;
+      });
+
+      return `
+        <div class="mb-4">
+          <h2 class="font-serif text-2xl font-bold text-parisian">🇫🇷 Frasario di Sopravvivenza</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Frasi pratiche per Parigi con pronuncia facilitata e audio francese</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="mb-3 relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input
+            id="phrase-search"
+            type="search"
+            value="${phraseQuery.replace(/"/g, '&quot;')}"
+            placeholder="Cerca una frase (es. acqua, bagagli, Orly, conto)..."
+            class="w-full bg-white border border-sand focus:border-champagne focus:outline-none rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-parisian shadow-sm"
+          />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2 mb-4" id="phrase-cats">
+          ${PHRASE_CATEGORIES.map((c) => {
+            const active = phraseCategory === c.id;
+            return `
+              <button
+                data-cat="${c.id}"
+                class="phrase-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                  active
+                    ? 'bg-parisian text-white border-parisian shadow-sm'
+                    : 'bg-white text-parisian border-sand hover:bg-sand/40'
+                }"
               >
-                <span>🚇</span> Indicazioni Maps
-              </a>
-            </div>
-          </div>
-        </section>
+                ${c.label}
+              </button>
+            `;
+          }).join('')}
+        </div>
 
-        <!-- Card 2: Come arrivare da/per Orly (Metro 14) -->
-        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
-          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
-            <span>🚇</span> Da / Per Parigi Orly (ORY)
-          </h3>
-          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
-            <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200">
-              <div class="font-bold text-parisian mb-1 flex items-center gap-1.5">
-                ${badge('M14')} <span>Linea Automatica Diretta — 25 min</span>
-              </div>
-              <p class="leading-relaxed">Collega direttamente <strong>Aéroport d’Orly ↔ Châtelet</strong> in <strong>25 minuti</strong> (zero cambi). Da Châtelet arrivi all’Hôtel du Levant con <strong>8 min a piedi</strong> attraversando la Senna (oppure 1 fermata di ${badge('M4')} fino a <strong>Saint-Michel</strong>).</p>
-            </div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
-              <strong>💡 Nota utile:</strong> Evita <em>Orlyval</em> perché costa extra e <strong>non è incluso</strong> nel pass Navigo Semaine. Usa sempre la ${badge('M14')}!
-            </div>
-          </div>
-        </section>
-
-        <!-- Card 3: Pass Consigliato -->
-        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
-          <h3 class="font-serif text-lg font-bold text-parisian mb-1 flex items-center gap-2">
-            <span>🎫</span> Pass Consigliato
-          </h3>
-          <p class="text-xs text-emerald-700 font-semibold mb-3">Perfetto perché il 7 Dicembre è Lunedì!</p>
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-slate-700">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-bold text-parisian">Navigo Semaine (Zone 1–5)</span>
-              <span class="font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full text-xs">32,40€</span>
-            </div>
-            <p class="leading-relaxed">Valido dal <strong>lunedì alla domenica</strong> su tutte le zone (1–5). Include il <strong>100% della Metro 14 da/per Orly</strong> e tutte le metro/RER di Parigi. Caricabile direttamente su <strong>Apple Wallet</strong> o app <strong>Île-de-France Mobilités</strong>.</p>
-          </div>
-        </section>
-
-        <!-- Card 4: Orari Spettacoli Luci -->
-        ${renderLightsBanner()}
-
-        <!-- Card 5: Checklist Prenotazioni -->
-        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
-          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
-            <span>✅</span> Checklist Prenotazioni
-          </h3>
-          <div class="space-y-2.5">
-            ${PRE_TRIP_CHECKLIST.map((item) => {
-              const checked = !!checklistState[item.id];
-              return `
-                <label class="flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-cream border-sand'} cursor-pointer select-none transition">
-                  <input type="checkbox" class="pre-checkbox mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0" data-chk-id="${item.id}" ${checked ? 'checked' : ''} />
-                  <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-500' : 'text-parisian font-medium'}">${item.label}</span>
-                </label>
-              `;
-            }).join('')}
-          </div>
-        </section>
+        <!-- Phrase Cards -->
+        <div class="space-y-3" id="phrase-list">
+          ${
+            filtered.length === 0
+              ? `<div class="bg-white rounded-2xl border border-sand p-6 text-center text-sm text-slate-500">Nessuna frase trovata per "<strong>${phraseQuery}</strong>".</div>`
+              : filtered
+                  .map((p, idx) => {
+                    const globalIndex = PHRASEBOOK.indexOf(p);
+                    return `
+                      <article class="bg-white rounded-2xl border border-sand shadow-sm p-4 transition hover:border-champagne/60">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wide bg-cream text-parisian/80 border border-sand px-2.5 py-0.5 rounded-full">
+                            ${catLabelMap[p.cat] || p.cat}
+                          </span>
+                        </div>
+                        <p class="font-serif text-base sm:text-lg font-bold text-parisian leading-snug mb-1">${p.fr}</p>
+                        <p class="text-xs sm:text-sm text-slate-700 font-medium mb-2">${p.it}</p>
+                        <div class="bg-[#F8F5F0] border border-sand/80 rounded-xl px-3 py-2 text-xs text-slate-600 mb-3">
+                          <span class="font-bold text-champagne">🗣️ Si pronuncia:</span> <em>"${p.phonetic}"</em>
+                        </div>
+                        ${
+                          p.tip
+                            ? `<div class="text-[11px] sm:text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 mb-3">💡 ${p.tip}</div>`
+                            : ''
+                        }
+                        <div class="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            class="speak-btn flex items-center justify-center gap-1.5 bg-parisian hover:bg-[#263b66] active:scale-95 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow-sm"
+                            data-phrase-idx="${globalIndex}"
+                          >
+                            <span>🔊</span>
+                            <span>Ascolta</span>
+                          </button>
+                          <button
+                            type="button"
+                            class="copy-btn flex items-center justify-center gap-1.5 bg-white hover:bg-cream active:scale-95 text-parisian font-semibold text-xs py-2.5 px-3 rounded-xl border border-parisian/25 transition"
+                            data-phrase-idx="${globalIndex}"
+                          >
+                            <span>📋</span>
+                            <span>Copia</span>
+                          </button>
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join('')
+          }
+        </div>
       `;
     }
 
@@ -938,9 +1330,12 @@
 
     function renderApp() {
       updateTabsUI();
+      updateHeaderProgress();
       const container = document.getElementById('app-content');
       if (activeTab === 'info') {
         container.innerHTML = renderInfoView();
+      } else if (activeTab === 'frasario') {
+        container.innerHTML = renderPhrasebookView();
       } else {
         container.innerHTML = renderDayView(activeTab);
       }
@@ -965,6 +1360,42 @@
           saveChecklist();
           showToast('Checklist aggiornata');
           renderApp();
+        });
+      });
+
+      // Phrasebook events
+      const searchInput = document.getElementById('phrase-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          phraseQuery = e.target.value;
+          const cursorPos = e.target.selectionStart;
+          renderApp();
+          const newInput = document.getElementById('phrase-search');
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(cursorPos, cursorPos);
+          }
+        });
+      }
+
+      document.querySelectorAll('.phrase-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          phraseCategory = btn.dataset.cat;
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const phrase = PHRASEBOOK[Number(btn.dataset.phraseIdx)];
+          if (phrase) speakFrench(phrase.fr);
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const phrase = PHRASEBOOK[Number(btn.dataset.phraseIdx)];
+          if (phrase) copyPhrase(phrase.fr);
         });
       });
     }
