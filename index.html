@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parigi Natale 2026 — Guida Interattiva (7–9 Dicembre)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            parisian: '#1B2A4A',
+            champagne: '#C89B3C',
+            sand: '#E8DFD1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F5;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Official Paris Metro & RER Badge Styles */
+    .transit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+      line-height: 1;
+      padding: 0.24rem 0.48rem;
+      border-radius: 9999px;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .line-m1 { background-color: #FFCD00; color: #1B2A4A; }
+    .line-m2 { background-color: #003CA6; color: #FFFFFF; }
+    .line-m4 { background-color: #CF009E; color: #FFFFFF; }
+    .line-m6 { background-color: #6ECA97; color: #1B2A4A; }
+    .line-m7 { background-color: #FA9ABA; color: #1B2A4A; }
+    .line-m9 { background-color: #B6BD00; color: #1B2A4A; }
+    .line-m12 { background-color: #007852; color: #FFFFFF; }
+    .line-m14 { background-color: #62259D; color: #FFFFFF; }
+    .line-rerc { background-color: #FFCD00; color: #1B2A4A; border-radius: 0.375rem; border: 1px solid #d4a900; }
+
+    /* Subtle animations */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .star-twinkle-delay {
+      animation: twinkle 2.4s ease-in-out 1.2s infinite;
+      transform-origin: center;
+    }
+
+    /* Completed card state */
+    .stop-card.is-done {
+      opacity: 0.72;
+      border-color: #CBD5E1;
+    }
+    .stop-card.is-done .stop-title {
+      text-decoration: line-through;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-champagne/25 selection:text-parisian pb-16">
+
+  <!-- Sticky Top Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-parisian text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="text-champagne text-sm" aria-hidden="true">✨</span>
+          <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight truncate">Parigi Natale 2026</h1>
+        </div>
+        <p class="text-[11px] text-slate-300 truncate">7–9 Dicembre • Guida Interattiva (Orly)</p>
+      </div>
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=H%C3%B4tel+du+Levant,+18+Rue+de+la+Harpe,+75005+Paris&travelmode=transit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center gap-1.5 bg-champagne hover:bg-[#b5892f] active:scale-95 text-parisian font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl shadow transition"
+      >
+        <span>🏨</span>
+        <span>Hotel su Maps</span>
+      </a>
+    </div>
+
+    <!-- Sticky 4-Tab Bar -->
+    <nav class="bg-white/95 backdrop-blur border-b border-sand text-parisian" aria-label="Navigazione giorni">
+      <div class="max-w-2xl mx-auto flex overflow-x-auto no-scrollbar px-2 py-1.5 gap-1.5" id="tab-bar">
+        <button data-tab="day1" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 1 <span class="block text-[10px] font-normal opacity-80">7 Dic</span>
+        </button>
+        <button data-tab="day2" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 2 <span class="block text-[10px] font-normal opacity-80">8 Dic</span>
+        </button>
+        <button data-tab="day3" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Giorno 3 <span class="block text-[10px] font-normal opacity-80">9 Dic</span>
+        </button>
+        <button data-tab="info" class="tab-btn flex-1 min-w-[96px] py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center whitespace-nowrap">
+          Orly &amp; Mezzi <span class="block text-[10px] font-normal opacity-80">Pass &amp; Voli</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl mx-auto px-4 pt-5" id="app-content">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-parisian text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Salvato!
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HELPER FUNCTIONS (MAPS & TRANSIT BADGES)
+    // =========================================================================
+    function mapsSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function mapsDirUrl(destination) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=transit`;
+    }
+
+    function badge(code) {
+      const map = {
+        M1: '<span class="transit-badge line-m1">M1</span>',
+        M2: '<span class="transit-badge line-m2">M2</span>',
+        M4: '<span class="transit-badge line-m4">M4</span>',
+        M6: '<span class="transit-badge line-m6">M6</span>',
+        M7: '<span class="transit-badge line-m7">M7</span>',
+        M9: '<span class="transit-badge line-m9">M9</span>',
+        M12: '<span class="transit-badge line-m12">M12</span>',
+        M14: '<span class="transit-badge line-m14">M14</span>',
+        'RER C': '<span class="transit-badge line-rerc">RER C</span>',
+      };
+      return map[code] || code;
+    }
+
+    // =========================================================================
+    // 2. CUSTOM INLINE SVG ILLUSTRATIONS (OFFLINE-PROOF)
+    // =========================================================================
+    const DAY_SVGS = {
+      // Day 1: Notre-Dame & Sacré-Cœur at Sunset
+      day1: `
+        <svg viewBox="0 0 600 180" class="w-full h-36 sm:h-44 rounded-2xl shadow-md mb-5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Notre-Dame e Sacro Cuore al tramonto">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1B2A4A"/>
+              <stop offset="55%" stop-color="#3B4270"/>
+              <stop offset="100%" stop-color="#C89B3C"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="180" fill="url(#sky1)"/>
+          <!-- Stars -->
+          <circle cx="80" cy="30" r="1.8" fill="#FFF7D6" class="star-twinkle"/>
+          <circle cx="190" cy="24" r="1.5" fill="#FFF7D6" class="star-twinkle-delay"/>
+          <circle cx="420" cy="28" r="2" fill="#FFF7D6" class="star-twinkle"/>
+          <circle cx="520" cy="40" r="1.6" fill="#FFF7D6" class="star-twinkle-delay"/>
+          <!-- Sunset Glow -->
+          <circle cx="300" cy="145" r="56" fill="#F6D365" opacity="0.25"/>
+          <!-- Notre-Dame Silhouette (Left) -->
+          <g fill="#121D35">
+            <rect x="65" y="70" width="26" height="90"/>
+            <rect x="115" y="70" width="26" height="90"/>
+            <rect x="91" y="96" width="24" height="64"/>
+            <polygon points="103,52 107,96 99,96"/>
+            <circle cx="103" cy="118" r="9" fill="#C89B3C" opacity="0.85"/>
+          </g>
+          <!-- Montmartre Hill & Sacré-Cœur (Right) -->
+          <path d="M320,160 Q430,95 570,160 Z" fill="#172440"/>
+          <g fill="#121D35">
+            <path d="M415,120 Q435,75 455,120 Z"/>
+            <rect x="433" y="68" width="4" height="14"/>
+            <path d="M398,125 Q408,100 418,125 Z"/>
+            <path d="M452,125 Q462,100 472,125 Z"/>
+            <rect x="395" y="122" width="80" height="38"/>
+          </g>
+          <!-- Seine Reflection -->
+          <rect x="0" y="156" width="600" height="24" fill="#0F192E"/>
+          <line x1="80" y1="165" x2="140" y2="165" stroke="#C89B3C" stroke-width="1.5" opacity="0.5"/>
+          <line x1="400" y1="168" x2="475" y2="168" stroke="#C89B3C" stroke-width="1.5" opacity="0.45"/>
+          <!-- Overlay Text -->
+          <text x="24" y="34" fill="#FAF8F5" font-family="Playfair Display, serif" font-size="18" font-weight="700">Giorno 1 • Lunedì 7 Dicembre</text>
+          <text x="24" y="54" fill="#F3E3B8" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Parigi Storica, Le Marais &amp; Montmartre</text>
+        </svg>
+      `,
+
+      // Day 2: Sparkling Eiffel Tower & Pont Alexandre III
+      day2: `
+        <svg viewBox="0 0 600 180" class="w-full h-36 sm:h-44 rounded-2xl shadow-md mb-5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour Eiffel scintillante e Ponte Alexandre III">
+          <defs>
+            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0D162B"/>
+              <stop offset="65%" stop-color="#1B2A4A"/>
+              <stop offset="100%" stop-color="#2F4678"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="180" fill="url(#sky2)"/>
+          <!-- Eiffel Tower (Right-Center) -->
+          <g fill="#C89B3C">
+            <polygon points="450,18 456,70 444,70"/>
+            <polygon points="444,70 456,70 468,120 432,120"/>
+            <polygon points="432,120 468,120 486,158 468,158 450,136 432,158 414,158"/>
+            <rect x="434" y="96" width="32" height="5" fill="#F5D98E"/>
+            <rect x="424" y="120" width="52" height="5" fill="#F5D98E"/>
+          </g>
+          <!-- Sparkles on Tower -->
+          <circle cx="450" cy="46" r="2.2" fill="#FFFFFF" class="star-twinkle"/>
+          <circle cx="445" cy="84" r="2" fill="#FFF7D6" class="star-twinkle-delay"/>
+          <circle cx="458" cy="108" r="2.4" fill="#FFFFFF" class="star-twinkle"/>
+          <circle cx="436" cy="134" r="2" fill="#FFF7D6" class="star-twinkle-delay"/>
+          <circle cx="466" cy="140" r="1.8" fill="#FFFFFF" class="star-twinkle"/>
+          <!-- Pont Alexandre III Arch (Left) -->
+          <path d="M20,156 Q165,112 310,156 L310,160 L20,160 Z" fill="#121D35"/>
+          <path d="M20,142 L310,142" stroke="#C89B3C" stroke-width="2.5"/>
+          <!-- Golden Lamp Posts -->
+          <circle cx="95" cy="134" r="3" fill="#F6D365"/>
+          <circle cx="165" cy="134" r="3.5" fill="#F6D365"/>
+          <circle cx="235" cy="134" r="3" fill="#F6D365"/>
+          <!-- Seine -->
+          <rect x="0" y="156" width="600" height="24" fill="#0B1324"/>
+          <line x1="420" y1="166" x2="480" y2="166" stroke="#F6D365" stroke-width="2" opacity="0.6"/>
+          <!-- Overlay Text -->
+          <text x="24" y="34" fill="#FAF8F5" font-family="Playfair Display, serif" font-size="18" font-weight="700">Giorno 2 • Martedì 8 Dicembre</text>
+          <text x="24" y="54" fill="#F3E3B8" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Tour Eiffel, Champs-Élysées, Crociera, Dior &amp; Raclette</text>
+        </svg>
+      `,
+
+      // Day 3: Opéra Garnier & Galeries Lafayette Art Nouveau Dome (No Christmas Tree)
+      day3: `
+        <svg viewBox="0 0 600 180" class="w-full h-36 sm:h-44 rounded-2xl shadow-md mb-5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opéra Garnier e Cupola Art Nouveau delle Galeries Lafayette">
+          <defs>
+            <linearGradient id="sky3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#14213D"/>
+              <stop offset="55%" stop-color="#223660"/>
+              <stop offset="100%" stop-color="#3B4F7A"/>
+            </linearGradient>
+            <radialGradient id="domeGlow" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#F6D365" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="#C89B3C" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#1B2A4A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="copperDome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#68A691"/>
+              <stop offset="100%" stop-color="#396B5E"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="180" fill="url(#sky3)"/>
+
+          <!-- Subtle Stars -->
+          <circle cx="70" cy="24" r="1.4" fill="#FFF7D6" class="star-twinkle"/>
+          <circle cx="290" cy="26" r="1.6" fill="#FFF7D6" class="star-twinkle-delay"/>
+          <circle cx="555" cy="30" r="1.5" fill="#FFF7D6" class="star-twinkle"/>
+
+          <!-- LEFT: Opéra Garnier (Beaux-Arts Facade & Green Copper Dome) -->
+          <g transform="translate(30, 0)">
+            <!-- Green Copper Dome -->
+            <path d="M120,108 Q165,42 210,108 Z" fill="url(#copperDome)" stroke="#8AC7B2" stroke-width="1"/>
+            <!-- Dome Ribs -->
+            <path d="M165,58 L165,108 M142,84 Q165,62 188,84" fill="none" stroke="#2B5248" stroke-width="1" opacity="0.7"/>
+            <!-- Golden Apollo Statue on top -->
+            <circle cx="165" cy="50" r="3.5" fill="#F6D365"/>
+            <path d="M160,56 L170,56 L167,62 L163,62 Z" fill="#C89B3C"/>
+            <!-- Triangular Stage Pediment behind dome -->
+            <polygon points="102,108 165,78 228,108" fill="#172440" opacity="0.75"/>
+            <!-- Main Beaux-Arts Facade -->
+            <rect x="75" y="106" width="180" height="74" fill="#1B2A4A" stroke="#C89B3C" stroke-width="1"/>
+            <!-- Cornice & Golden Attics -->
+            <rect x="70" y="104" width="190" height="6" fill="#C89B3C"/>
+            <rect x="82" y="114" width="166" height="4" fill="#2C4270"/>
+            <!-- Classical Columns & Arched Loggia -->
+            <g fill="#E8DFD1" opacity="0.9">
+              <rect x="86" y="122" width="5" height="32"/>
+              <rect x="108" y="122" width="5" height="32"/>
+              <rect x="130" y="122" width="5" height="32"/>
+              <rect x="152" y="122" width="5" height="32"/>
+              <rect x="174" y="122" width="5" height="32"/>
+              <rect x="196" y="122" width="5" height="32"/>
+              <rect x="218" y="122" width="5" height="32"/>
+              <rect x="240" y="122" width="5" height="32"/>
+            </g>
+            <!-- Warm Lit Windows / Arches -->
+            <g fill="#F6D365" opacity="0.55">
+              <rect x="94" y="128" width="11" height="22" rx="5"/>
+              <rect x="116" y="128" width="11" height="22" rx="5"/>
+              <rect x="138" y="128" width="11" height="22" rx="5"/>
+              <rect x="160" y="128" width="11" height="22" rx="5"/>
+              <rect x="182" y="128" width="11" height="22" rx="5"/>
+              <rect x="204" y="128" width="11" height="22" rx="5"/>
+              <rect x="226" y="128" width="11" height="22" rx="5"/>
+            </g>
+            <!-- Ground Floor Arches -->
+            <rect x="75" y="156" width="180" height="24" fill="#121D35"/>
+            <g fill="#C89B3C" opacity="0.35">
+              <rect x="94" y="162" width="12" height="18" rx="6"/>
+              <rect x="124" y="162" width="12" height="18" rx="6"/>
+              <rect x="159" y="162" width="14" height="18" rx="7"/>
+              <rect x="194" y="162" width="12" height="18" rx="6"/>
+              <rect x="224" y="162" width="12" height="18" rx="6"/>
+            </g>
+          </g>
+
+          <!-- RIGHT: Galeries Lafayette Art Nouveau Glass Dome -->
+          <g transform="translate(335, 0)">
+            <!-- Ambient Golden Glow -->
+            <circle cx="130" cy="128" r="105" fill="url(#domeGlow)"/>
+            <!-- Outer Stained Glass Semicircle -->
+            <path d="M25,165 A105,105 0 0,1 235,165 Z" fill="#1B2F57" stroke="#C89B3C" stroke-width="2"/>
+            <!-- Concentric Art Nouveau Glass Rings -->
+            <path d="M45,165 A85,85 0 0,1 215,165" fill="none" stroke="#E2B95A" stroke-width="1.5" opacity="0.85"/>
+            <path d="M68,165 A62,62 0 0,1 192,165" fill="#2A4C7C" fill-opacity="0.45" stroke="#C89B3C" stroke-width="1.5"/>
+            <path d="M92,165 A38,38 0 0,1 168,165" fill="#F6D365" fill-opacity="0.28" stroke="#F6D365" stroke-width="1.2"/>
+            <!-- Radial Stained-Glass Ribs -->
+            <g stroke="#C89B3C" stroke-width="1.2" opacity="0.85">
+              <line x1="130" y1="60" x2="130" y2="165"/>
+              <line x1="130" y1="165" x2="56" y2="91"/>
+              <line x1="130" y1="165" x2="204" y2="91"/>
+              <line x1="130" y1="165" x2="35" y2="125"/>
+              <line x1="130" y1="165" x2="225" y2="125"/>
+              <line x1="130" y1="165" x2="90" y2="68"/>
+              <line x1="130" y1="165" x2="170" y2="68"/>
+            </g>
+            <!-- Golden Balconies at Base -->
+            <rect x="20" y="160" width="220" height="7" rx="2" fill="#C89B3C"/>
+            <rect x="20" y="167" width="220" height="13" fill="#121D35"/>
+            <line x1="25" y1="172" x2="235" y2="172" stroke="#F6D365" stroke-width="1" stroke-dasharray="6 5" opacity="0.7"/>
+          </g>
+
+          <!-- Overlay Text -->
+          <text x="24" y="34" fill="#FAF8F5" font-family="Playfair Display, serif" font-size="18" font-weight="700">Giorno 3 • Mercoledì 9 Dicembre</text>
+          <text x="24" y="54" fill="#F3E3B8" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Cédric Grolet, Opéra Garnier &amp; Galeries Lafayette</text>
+        </svg>
+      `,
+    };
+
+    // =========================================================================
+    // 3. ITINERARY DATA (EXCLUSIVELY ORLY)
+    // =========================================================================
+    const ITINERARY = {
+      day1: {
+        title: 'Lunedì 7 Dicembre',
+        subtitle: 'Parigi Storica, Le Marais & Montmartre',
+        svg: DAY_SVGS.day1,
+        stops: [
+          {
+            id: 'd1-1',
+            time: '09:05 – 10:30',
+            title: "Arrivo a Orly (ORY) & Transfer all'Hôtel du Levant",
+            address: '18 Rue de la Harpe, 75005 Paris',
+            cost: { label: 'Incluso in Navigo Semaine', type: 'free' },
+            transport: `🚇 Da <strong>Aéroport d’Orly</strong> prendi la ${badge('M14')} (viola, automatica) diretta fino a <strong>Châtelet</strong> (<strong>25 min</strong>, zero cambi). Poi <strong>8 min a piedi</strong> attraversando la Senna (oppure 1 fermata di ${badge('M4')} fino a <strong>Saint-Michel</strong>).`,
+            see: 'Volo Wizz Air <strong>07:15 → 09:05</strong>. Deposito bagagli all’Hôtel du Levant nel cuore del Quartiere Latino e partenza immediata.',
+            primaryMap: 'Hôtel du Levant, 18 Rue de la Harpe, 75005 Paris',
+          },
+          {
+            id: 'd1-2',
+            time: '10:30 – 12:30',
+            title: 'Île de la Cité, Notre-Dame & Île Saint-Louis',
+            cost: { label: 'GRATIS • Merenda 4–7€', type: 'free' },
+            transport: '🚶 <strong>5 min a piedi</strong> dall’hotel attraversando il Pont Saint-Michel.',
+            see: 'Facciata restaurata di <strong>Notre-Dame</strong> (esterni, GRATIS) e passeggiata sull’<strong>Île Saint-Louis</strong> (GRATIS).',
+            curiosity: 'Cerca il <strong>Point Zéro</strong> sul piazzale di Notre-Dame: una targa ottagonale in bronzo incastonata nel pavimento da cui si misurano tutte le distanze stradali in Francia.',
+            hiddenGems: '<strong>Place Dauphine</strong> (piazzetta triangolare nascosta, GRATIS) e la celebre libreria <strong>Shakespeare and Company</strong> (ingresso GRATIS).',
+            food: 'Merenda da <strong>Berthillon</strong>: <em>chocolat chaud</em> o gelato artigianale (<strong>4€ – 7€</strong>).',
+            primaryMap: 'Cathédrale Notre-Dame de Paris',
+            extraMaps: [
+              { name: 'Notre-Dame', q: 'Cathédrale Notre-Dame de Paris' },
+              { name: 'Place Dauphine', q: 'Place Dauphine Paris' },
+              { name: 'Shakespeare & Co.', q: 'Shakespeare and Company Paris' },
+              { name: 'Berthillon', q: "Berthillon 31 Rue Saint-Louis en l'Île Paris" },
+            ],
+          },
+          {
+            id: 'd1-3',
+            time: '12:45 – 14:30',
+            title: 'Hôtel de Ville & Le Marais',
+            cost: { label: 'GRATIS • Street Food 7–12€', type: 'free' },
+            transport: '🚶 <strong>10–15 min a piedi</strong> attraversando il Pont d’Arcole.',
+            see: '<strong>Hôtel de Ville</strong> addobbato per Natale (GRATIS), <strong>Place des Vosges</strong> (GRATIS) e <strong>Rue des Rosiers</strong> (GRATIS).',
+            hiddenGems: '<strong>Rue des Barres</strong> (case medievali a graticcio, GRATIS) e <strong>Village Saint-Paul</strong> (cortili e antiquari, GRATIS).',
+            food: 'Pranzo veloce (Street Food): <em>galette</em> o crêpe da <strong>La Droguerie</strong> oppure panino da <strong>L’As du Fallafel</strong> (<strong>7€ – 12€</strong>).',
+            primaryMap: 'Place des Vosges Paris',
+            extraMaps: [
+              { name: 'Hôtel de Ville', q: 'Hôtel de Ville Paris' },
+              { name: 'Place des Vosges', q: 'Place des Vosges Paris' },
+              { name: 'Rue des Barres', q: 'Rue des Barres Paris' },
+              { name: 'La Droguerie', q: 'La Droguerie 56 Rue des Rosiers Paris' },
+              { name: "L'As du Fallafel", q: "L'As du Fallafel 34 Rue des Rosiers Paris" },
+            ],
+          },
+          {
+            id: 'd1-4',
+            time: '15:00 – 18:45',
+            title: 'Montmartre al Tramonto & Moulin Rouge',
+            cost: { label: 'GRATIS • Merenda 4–6€', type: 'free' },
+            transport: `🚇 Da <strong>Saint-Paul</strong> prendi ${badge('M1')} fino a <strong>Concorde</strong> + ${badge('M12')} fino ad <strong>Abbesses</strong> (25 min). Poi tutto a piedi.`,
+            see: '<strong>Muro dei Ti Amo</strong> (Square Jehan-Rictus, subito fuori metro Abbesses), scalinata della <strong>Basilica del Sacro Cuore</strong> (arriva entro le 16:30 per il tramonto su Parigi), <strong>Place du Tertre</strong>, <strong>La Maison Rose</strong>, e discesa a Pigalle per il <strong>Moulin Rouge</strong> illuminato (18:15). Tutto <strong>GRATIS</strong>.',
+            hiddenGems: 'Vigneto <strong>Clos Montmartre</strong> (dietro La Maison Rose, GRATIS) e statua <strong>Le Passe-Muraille</strong> (Place Marcel-Aymé, GRATIS).',
+            food: 'Merenda: <em>vin chaud</em> o crêpe calda su Rue des Abbesses (<strong>4€ – 6€</strong>).',
+            primaryMap: 'Basilique du Sacré-Cœur de Montmartre Paris',
+            extraMaps: [
+              { name: 'Muro dei Ti Amo', q: "Le Mur des Je t'aime Paris" },
+              { name: 'Sacro Cuore', q: 'Basilique du Sacré-Cœur Paris' },
+              { name: 'Place du Tertre', q: 'Place du Tertre Paris' },
+              { name: 'La Maison Rose', q: 'La Maison Rose Montmartre Paris' },
+              { name: 'Moulin Rouge', q: 'Moulin Rouge Paris' },
+            ],
+          },
+          {
+            id: 'd1-5',
+            time: '19:00 / 19:30',
+            title: 'Cena da Mamie Colette',
+            address: '17 Rue des Trois Frères, Montmartre',
+            cost: { label: '25€ – 35€ a persona', type: 'paid' },
+            transport: `🚶 <strong>8 min a piedi</strong> dal Moulin Rouge.<br><span class="block mt-1.5 pt-1.5 border-t border-sand/80"><strong>Rientro in Hotel:</strong> Da <strong>Pigalle</strong> prendi ${badge('M2')} fino a <strong>Barbès-Rochechouart</strong> + ${badge('M4')} diretta a <strong>Saint-Michel</strong> (25 min).</span>`,
+            food: '<strong>Cosa ordinare:</strong> <em>Soupe à l’oignon de Mamie</em>, <strong>Bœuf Bourguignon traditionnel con Aligot</strong> (o <em>Burger Bourguignon</em>), <strong>Mousse au chocolat maison</strong>. Consigliato prenotare.',
+            primaryMap: 'Mamie Colette 17 Rue des Trois Frères Paris',
+          },
+        ],
+      },
+
+      day2: {
+        title: 'Martedì 8 Dicembre',
+        subtitle: 'Tour Eiffel Giorno & Notte, Champs-Élysées, Ponte Alexandre III, Crociera, Dior & Raclette',
+        svg: DAY_SVGS.day2,
+        showLightsBanner: true,
+        stops: [
+          {
+            id: 'd2-1',
+            time: '09:00 – 10:30',
+            title: 'Tour Eiffel di Giorno & Trocadéro',
+            cost: { label: 'GRATIS', type: 'free' },
+            transport: `🚆 Da <strong>Saint-Michel Notre-Dame</strong> prendi ${badge('RER C')} diretta a <strong>Champ de Mars - Tour Eiffel</strong> (15 min).`,
+            see: '<strong>Tour Eiffel</strong> da sotto con la luce del mattino, <strong>Pont d’Iéna</strong> e spianata del <strong>Trocadéro</strong> (tutto GRATIS).',
+            hiddenGems: 'Scorcio fotografico da <strong>Rue de l’Université</strong> (a 3 min, GRATIS).',
+            curiosity: 'Col freddo invernale il ferro si contrae e la Torre si "accorcia" fino a <strong>15 cm</strong>.',
+            primaryMap: 'Tour Eiffel Paris',
+            extraMaps: [
+              { name: 'Tour Eiffel', q: 'Tour Eiffel Paris' },
+              { name: 'Trocadéro', q: 'Trocadéro Paris' },
+              { name: "Rue de l'Université", q: "Rue de l'Université Tour Eiffel Paris" },
+            ],
+          },
+          {
+            id: 'd2-2',
+            time: '10:45 – 12:45',
+            title: 'Arco di Trionfo, Champs-Élysées, Louis Vuitton & Ponte Alexandre III',
+            cost: { label: 'GRATIS', type: 'free' },
+            transport: `🚇 Da <strong>Trocadéro</strong> prendi ${badge('M6')} fino a <strong>Charles de Gaulle - Étoile</strong> (10 min). Poi tutto a piedi.`,
+            see: '<strong>Arco di Trionfo</strong> (usa il sottopasso pedonale per arrivare sotto la fiamma eterna), passeggiata lungo l’<strong>Avenue des Champs-Élysées</strong> illuminata a festa, <strong>Palazzi Louis Vuitton</strong> ai civici 101 (flagship natalizio) e 103-111 (<em>nota: il celebre baule gigante è stato appena smontato a fine novembre 2026 svelando la facciata storica in pietra</em>), e arrivo al maestoso <strong>Ponte Alexandre III</strong> con vista sulla Tour Eiffel.',
+            curiosity: 'Il Ponte Alexandre III (1900) ha un’unica arcata ribassata per non ostruire la vista su Invalides e Champs-Élysées.',
+            primaryMap: 'Pont Alexandre III Paris',
+            extraMaps: [
+              { name: 'Arco di Trionfo', q: 'Arc de Triomphe Paris' },
+              { name: 'Champs-Élysées', q: 'Avenue des Champs-Élysées Paris' },
+              { name: 'Louis Vuitton 101', q: 'Louis Vuitton 101 Avenue des Champs-Élysées Paris' },
+              { name: 'Ponte Alexandre III', q: 'Pont Alexandre III Paris' },
+            ],
+          },
+          {
+            id: 'd2-3',
+            time: '13:00 – 15:45',
+            title: 'Mercatini di Natale alle Tuileries & Cortile del Louvre',
+            cost: { label: 'GRATIS • Street Food 12–18€', type: 'free' },
+            transport: '🚶 <strong>10 min a piedi</strong> dal Ponte Alexandre III passando per Place de la Concorde.',
+            see: '<strong>Cortile e Piramide del Louvre</strong> (esterni, GRATIS) e passeggiata nel <strong>Mercatino di Natale dei Jardin des Tuileries</strong> (ingresso GRATIS).',
+            hiddenGems: '<strong>Cortile del Palais-Royal</strong> con le Colonne di Buren (GRATIS) e passaggio coperto <strong>Galerie Vivienne</strong> (GRATIS).',
+            food: 'Pranzo veloce (Street Food) ai Mercatini delle Tuileries: baguette con raclette/salsiccia, <em>tartiflette</em>, <em>gaufre</em> e <em>vin chaud</em> (<strong>12€ – 18€</strong>).',
+            primaryMap: 'Marché de Noël Jardin des Tuileries Paris',
+            extraMaps: [
+              { name: 'Mercatino Tuileries', q: 'Marché de Noël Jardin des Tuileries Paris' },
+              { name: 'Piramide Louvre', q: 'Pyramide du Louvre Paris' },
+              { name: 'Palais-Royal', q: 'Palais-Royal Paris' },
+              { name: 'Galerie Vivienne', q: 'Galerie Vivienne Paris' },
+            ],
+          },
+          {
+            id: 'd2-4',
+            time: '16:00 – 18:00',
+            title: 'Crociera Bateaux Parisiens & Tour Eiffel Illuminata',
+            cost: { label: '✅ PRENOTATO • Fascia libera', type: 'booked' },
+            transport: `🚶 10 min a piedi dal Louvre a <strong>Musée d’Orsay</strong>, poi ${badge('RER C')} (2 fermate, 6 min) fino a <strong>Champ de Mars - Tour Eiffel</strong> (molo <strong>Port de la Bourdonnais</strong>).`,
+            alertRed: '⏰ <strong>PROMEMORIA IMBARCO:</strong> I biglietti sono a fascia libera — <strong>arriva al molo 20–25 minuti prima</strong> per la fila all’imbarco!',
+            see: `<strong>Doppia Opzione Oraria (durata 1h, battello riscaldato):</strong><br>
+              • <strong>Opzione A — Partenza 17:00 (Consigliata):</strong> Arrivo al molo entro le <strong>16:35</strong>. Parti al crepuscolo durante lo scintillio delle 17:00 (5 min) della Tour Eiffel, giro 100% notturno, sbarco alle <strong>18:00</strong>.<br>
+              • <strong>Opzione B — Partenza 16:20 (Zero-Fretta):</strong> Arrivo al molo entro le <strong>16:00</strong>. Parti nell’ora blu, vedi Parigi accendersi al tramonto (16:55), rientri sotto la Torre durante lo scintillio delle 17:00, sbarco alle <strong>17:20</strong> con 40 min extra di relax per foto e Dior.<br>
+              <span class="block mt-1 text-rose-700 font-medium">⚠️ Evita il turno delle 17:40 (si sbarca alle 18:40, troppo tardi per Dior e la cena delle 19:00).</span>`,
+            highlight: '🗓️ <strong>Orari ufficiali feriali (2 Nov – 18 Dic):</strong> 10:30, 11:15, 12:00, 12:45, 13:30, 14:15, 15:00, 15:40, <strong>16:20</strong>, <strong>17:00</strong>, 17:40, 18:20, 19:00, 19:40, 20:20, 21:00, 21:40.',
+            primaryMap: 'Bateaux Parisiens Port de la Bourdonnais Paris',
+          },
+          {
+            id: 'd2-5',
+            time: '18:05 – 18:25 (o 17:40 – 18:05)',
+            title: 'Spettacolo di Luci da Dior (30 Avenue Montaigne)',
+            cost: { label: 'GRATIS', type: 'free' },
+            transport: '🚶 Appena sbarcato dal battello, cammina <strong>12 min</strong> attraversando il Pont de l’Alma fino al 30 Avenue Montaigne.',
+            see: 'Facciata fiabesca di <strong>Dior</strong> e passeggiata su <strong>Avenue Montaigne</strong> illuminata a festa (GRATIS).',
+            highlight: '✨ <strong>SHOW DI LUCI E MUSICA (GRATIS):</strong> Ogni 15 minuti dalle 17:00 alle 22:00 — becchi comodamente quello delle <strong>18:15</strong> (con crociera 17:00) oppure <strong>17:45 / 18:00</strong> (con crociera 16:20).',
+            primaryMap: 'Dior 30 Avenue Montaigne Paris',
+          },
+          {
+            id: 'd2-6',
+            time: '19:00',
+            title: 'Cena Prenotata: Les Fondus de la Raclette — Opéra',
+            address: '22 Rue Laffitte, 75009 Paris',
+            cost: { label: '✅ GIÀ PRENOTATO 19:00 • 30–45€', type: 'booked' },
+            transport: `🚶 Da Dior cammina 4 min fino ad <strong>Alma-Marceau</strong>, prendi ${badge('M9')} fino a <strong>Chaussée d’Antin - La Fayette</strong> (12 min) + 5 min a piedi. Arrivo rilassato alle <strong>18:45</strong>!<br><span class="block mt-1.5 pt-1.5 border-t border-sand/80"><strong>Dopo cena (21:00):</strong> Passeggiata digestiva a <strong>Place Vendôme</strong> illuminata (GRATIS), poi rientro con ${badge('M7')} fino a <strong>Châtelet</strong> + 5 min a piedi.</span>`,
+            food: '<strong>Cosa ordinare:</strong> <strong>Raclette de Savoie IGP</strong> (classica, <em>Duo</em> o <em>Trio dégustation</em> sulla piastra al tavolo), <em>Fondue savoyarde</em> o <em>Tartiflette</em>; da bere vino bianco della Savoia o birra alpina <em>La Verte au génépi</em>.',
+            primaryMap: 'Les Fondus de la Raclette 22 Rue Laffitte Paris',
+            extraMaps: [
+              { name: 'Les Fondus de la Raclette', q: 'Les Fondus de la Raclette 22 Rue Laffitte Paris' },
+              { name: 'Place Vendôme', q: 'Place Vendôme Paris' },
+            ],
+          },
+        ],
+      },
+
+      day3: {
+        title: 'Mercoledì 9 Dicembre',
+        subtitle: 'Cédric Grolet, Galeries Lafayette & Rientro Orly',
+        svg: DAY_SVGS.day3,
+        stops: [
+          {
+            id: 'd3-1',
+            time: '09:00 – 10:00',
+            title: 'Cédric Grolet Opéra',
+            address: "35 Avenue de l'Opéra, 75002 Paris",
+            cost: { label: 'Dolci 16–20€ • Viennoiserie 5–7€', type: 'paid' },
+            transport: `🚶 6 min a piedi fino a <strong>Châtelet</strong>, poi ${badge('M7')} fino a <strong>Pyramides</strong> (6 min).`,
+            alertRed: '🚨 <strong>OBBLIGATORIO:</strong> Prenota online in modalità <strong>"Click & Collect" 24–48h prima</strong> sul sito ufficiale per saltare la fila chilometrica!',
+            food: '<strong>Cosa ordinare:</strong> Dolci scultura <em>Fiori</em> o <em>Frutti trompe-l’œil</em> (<em>Citron</em>, <em>Noisette</em>, <em>Fleur Vanille</em>), <em>Croissant</em> o <em>Pain au chocolat</em>.',
+            curiosity: 'A pochi passi dalla pasticceria trovi anche <strong>Cédric et la Chocolaterie</strong>.',
+            primaryMap: "Cédric Grolet Opéra 35 Avenue de l'Opéra Paris",
+          },
+          {
+            id: 'd3-2',
+            time: '10:00 – 11:30',
+            title: 'Opéra Garnier & Galeries Lafayette Haussmann',
+            cost: { label: 'GRATIS', type: 'free' },
+            transport: '🚶 <strong>8 min a piedi</strong> risalendo Avenue de l’Opéra.',
+            see: 'Facciata dell’<strong>Opéra Garnier</strong> (GRATIS), cupola in vetro Art Nouveau delle <strong>Galeries Lafayette</strong> (GRATIS) e <strong>Terrazza Panoramica</strong> all’ultimo piano (GRATIS).',
+            hiddenGems: 'Vetrine natalizie e cupola Art Déco del vicino <strong>Printemps Haussmann</strong> (GRATIS).',
+            primaryMap: 'Galeries Lafayette Haussmann Paris',
+            extraMaps: [
+              { name: 'Opéra Garnier', q: 'Palais Garnier Paris' },
+              { name: 'Galeries Lafayette', q: 'Galeries Lafayette Haussmann Paris' },
+              { name: 'Printemps Haussmann', q: 'Printemps Haussmann Paris' },
+            ],
+          },
+          {
+            id: 'd3-3',
+            time: '11:45 – 14:15',
+            title: 'Quartiere Latino, Saint-Germain & Pranzo Veloce',
+            cost: { label: 'GRATIS • Pranzo 6–9€ • Macarons ~3€', type: 'free' },
+            transport: `🚇 Da <strong>Chaussée d’Antin - La Fayette</strong> prendi ${badge('M7')} fino a <strong>Châtelet</strong> + 5 min a piedi (20 min).`,
+            see: '<strong>Giardini del Lussemburgo</strong> (GRATIS) e <strong>Saint-Germain-des-Prés</strong> (<em>Café de Flore</em>, <em>Les Deux Magots</em>, GRATIS).',
+            hiddenGems: '<strong>Arènes de Lutèce</strong> (anfiteatro romano del I sec. d.C., GRATIS) e <strong>Rue Mouffetard</strong> (GRATIS).',
+            food: 'Pranzo veloce: baguette <em>jambon-beurre</em> o <em>croque-monsieur</em> in boulangerie (<strong>6€ – 9€</strong>). Souvenir: macarons da <strong>Pierre Hermé</strong> (72 Rue Bonaparte, prova il gusto <em>Ispahan</em>, ~3€/cad).',
+            primaryMap: 'Jardin du Luxembourg Paris',
+            extraMaps: [
+              { name: 'Giardini Lussemburgo', q: 'Jardin du Luxembourg Paris' },
+              { name: 'Arènes de Lutèce', q: 'Arènes de Lutèce Paris' },
+              { name: 'Rue Mouffetard', q: 'Rue Mouffetard Paris' },
+              { name: 'Pierre Hermé', q: 'Pierre Hermé 72 Rue Bonaparte Paris' },
+            ],
+          },
+          {
+            id: 'd3-4',
+            time: '14:30 – 15:10',
+            title: 'Ritiro Bagagli & Rientro a Parigi Orly (ORY)',
+            cost: { label: 'Incluso in Navigo Semaine', type: 'free' },
+            transport: `🚇 Ritiro bagagli all’<strong>Hôtel du Levant</strong> alle <strong>14:30</strong>, 8 min a piedi fino a <strong>Châtelet</strong> (o 1 fermata ${badge('M4')} da Saint-Michel), prendi ${badge('M14')} (viola, direzione <strong>Aéroport d’Orly</strong>) diretta fino in aeroporto in <strong>25 min</strong>!`,
+            see: 'Arrivo stimato a <strong>Orly (ORY)</strong> alle <strong>15:10</strong> per il volo EasyJet delle <strong>17:40</strong> (arrivo 19:40).',
+            primaryMap: "Aéroport de Paris-Orly",
+          },
+        ],
+      },
+    };
+
+    const PRE_TRIP_CHECKLIST = [
+      { id: 'chk-raclette', label: 'Les Fondus de la Raclette — 8 Dic ore 19:00 (PRENOTATO)', defaultChecked: true },
+      { id: 'chk-senna', label: 'Crociera Bateaux Parisiens — 8 Dic, opzione 16:20 o 17:00 (PRENOTATO)', defaultChecked: true },
+      { id: 'chk-navigo', label: 'Caricare Navigo Semaine (32,40€) su smartphone prima di arrivare a Orly' },
+      { id: 'chk-mamie', label: 'Prenotare Mamie Colette — 7 Dic ore 19:00/19:30' },
+      { id: 'chk-grolet', label: 'Prenotare Cédric Grolet Click & Collect (48h prima, per il 9 Dic ore 9:00)' },
+    ];
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    let activeTab = localStorage.getItem('parigi2026_orly_tab') || 'day1';
+    let doneStops = {};
+    let checklistState = {};
+
+    try {
+      doneStops = JSON.parse(localStorage.getItem('parigi2026_orly_done') || '{}');
+    } catch (e) {
+      checklistState = { 'chk-raclette': true, 'chk-senna': true };
+    }
+
+    try {
+      const savedChk = localStorage.getItem('parigi2026_orly_checklist');
+      if (savedChk) {
+        checklistState = JSON.parse(savedChk);
+      } else {
+        PRE_TRIP_CHECKLIST.forEach((item) => {
+          if (item.defaultChecked) checklistState[item.id] = true;
+        });
+      }
+    } catch (e) {
+      checklistState = { 'chk-raclette': true };
+    }
+
+    function saveDoneStops() {
+      try { localStorage.setItem('parigi2026_orly_done', JSON.stringify(doneStops)); } catch (e) {}
+    }
+
+    function saveChecklist() {
+      try { localStorage.setItem('parigi2026_orly_checklist', JSON.stringify(checklistState)); } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // =========================================================================
+    // 5. UI COMPONENTS
+    // =========================================================================
+    function renderLightsBanner() {
+      return `
+        <section class="mb-5 rounded-2xl bg-gradient-to-br from-parisian via-[#233761] to-parisian text-white p-4 shadow-md border border-champagne/40">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="text-lg">✨</span>
+            <h3 class="font-serif text-base font-bold text-champagne tracking-wide">Orari Spettacoli Luci (GRATIS)</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+              <div class="font-bold text-champagne mb-1">🗼 Tour Eiffel (Scintillio)</div>
+              <p class="text-slate-100 leading-relaxed">Accensione al crepuscolo (~17:00). Scintillio di <strong>5 min</strong> allo scoccare di ogni ora: <strong>17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00</strong>.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+              <div class="font-bold text-champagne mb-1">❄️ Dior 30 Montaigne</div>
+              <p class="text-slate-100 leading-relaxed">Show animato di luci e musica <strong>ogni 15 minuti</strong> dalle <strong>17:00 alle 22:00</strong> (es. 18:15, 18:30...).</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCostBadge(cost) {
+      if (!cost) return '';
+      if (cost.type === 'booked') {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow-sm">${cost.label}</span>`;
+      }
+      if (cost.type === 'free') {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${cost.label}</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">${cost.label}</span>`;
+    }
+
+    function renderStopCard(stop) {
+      const isDone = !!doneStops[stop.id];
+      const extraChips = stop.extraMaps
+        ? `<div class="mt-2.5 flex flex-wrap gap-1.5">
+            ${stop.extraMaps
+              .map(
+                (m) => `
+              <a href="${mapsSearchUrl(m.q)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-[11px] font-medium bg-cream hover:bg-sand/60 text-parisian border border-sand px-2.5 py-1.5 rounded-lg transition">
+                <span>📍</span><span>${m.name}</span>
+              </a>`
+              )
+              .join('')}
+           </div>`
+        : '';
+
+      return `
+        <article class="stop-card ${isDone ? 'is-done' : ''} bg-white rounded-2xl border border-sand shadow-sm overflow-hidden mb-5 transition-all" data-stop-id="${stop.id}">
+          <!-- Top Bar: Time & Done Toggle -->
+          <div class="bg-[#F8F5F0] border-b border-sand/80 px-4 py-2.5 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 bg-parisian text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+              🕒 ${stop.time}
+            </span>
+            <label class="inline-flex items-center gap-1.5 bg-white text-parisian text-xs font-semibold px-3 py-1.5 rounded-full border border-sand shadow-sm cursor-pointer select-none active:scale-95 transition">
+              <input type="checkbox" class="stop-checkbox w-4 h-4 accent-emerald-600 rounded cursor-pointer" data-id="${stop.id}" ${isDone ? 'checked' : ''} />
+              <span>Fatto</span>
+            </label>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <h3 class="stop-title font-serif text-lg sm:text-xl font-bold text-parisian leading-snug">${stop.title}</h3>
+              ${renderCostBadge(stop.cost)}
+            </div>
+            ${stop.address ? `<p class="text-xs text-slate-500 mb-3">📌 ${stop.address}</p>` : ''}
+
+            <!-- Red Alert (Cédric Grolet) -->
+            ${
+              stop.alertRed
+                ? `<div class="bg-rose-50 border-2 border-rose-400 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-rose-900 leading-relaxed">${stop.alertRed}</div>`
+                : ''
+            }
+
+            <!-- Transport Box -->
+            <div class="bg-[#F5F7FA] border border-slate-200/90 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-parisian/70 mb-1">Mezzi &amp; Spostamento</div>
+              <div>${stop.transport}</div>
+            </div>
+
+            <!-- Golden Highlight (Lights) -->
+            ${
+              stop.highlight
+                ? `<div class="bg-amber-50 border border-champagne/60 rounded-xl p-3 mb-3.5 text-xs sm:text-sm text-parisian leading-relaxed">${stop.highlight}</div>`
+                : ''
+            }
+
+            <!-- Details -->
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ${stop.see ? `<div><span class="font-bold text-parisian">👀 Cosa vedere:</span> ${stop.see}</div>` : ''}
+              ${stop.hiddenGems ? `<div class="bg-cream border border-sand rounded-xl p-2.5"><span class="font-bold text-parisian">💎 Hidden Gems:</span> ${stop.hiddenGems}</div>` : ''}
+              ${stop.curiosity ? `<div><span class="font-bold text-parisian">💡 Curiosità:</span> ${stop.curiosity}</div>` : ''}
+              ${stop.food ? `<div class="bg-[#FFFDF8] border border-champagne/40 rounded-xl p-2.5"><span class="font-bold text-parisian">🍽️ Cosa mangiare / ordinare:</span> ${stop.food}</div>` : ''}
+            </div>
+
+            <!-- Primary Google Maps Buttons -->
+            <div class="mt-4 pt-3.5 border-t border-sand/80 grid grid-cols-2 gap-2">
+              <a
+                href="${mapsSearchUrl(stop.primaryMap)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-1.5 bg-parisian hover:bg-[#263b66] active:scale-95 text-white font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition shadow-sm"
+              >
+                <span>📍</span>
+                <span>Apri in Maps</span>
+              </a>
+              <a
+                href="${mapsDirUrl(stop.primaryMap)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-1.5 bg-white hover:bg-cream active:scale-95 text-parisian font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-parisian/25 transition"
+              >
+                <span>🚇</span>
+                <span>Indicazioni</span>
+              </a>
+            </div>
+            ${extraChips}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDayView(dayKey) {
+      const day = ITINERARY[dayKey];
+      const total = day.stops.length;
+      const completed = day.stops.filter((s) => doneStops[s.id]).length;
+      const pct = Math.round((completed / total) * 100);
+
+      return `
+        ${day.svg}
+
+        <!-- Progress Bar -->
+        <div class="mb-5 bg-white rounded-2xl border border-sand p-3.5 shadow-sm">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-bold text-parisian">Avanzamento giornata</span>
+            <span class="font-bold text-champagne">${completed} / ${total} tappe (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-sand/70 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-parisian to-champagne rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        ${day.showLightsBanner ? renderLightsBanner() : ''}
+
+        <!-- Stops -->
+        <div>
+          ${day.stops.map(renderStopCard).join('')}
+        </div>
+      `;
+    }
+
+    function renderInfoView() {
+      return `
+        <div class="mb-5">
+          <h2 class="font-serif text-2xl font-bold text-parisian">Orly, Mezzi &amp; Checklist</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Voli su Parigi Orly (ORY), Metro 14 e Pass Navigo</p>
+        </div>
+
+        <!-- Card 1: Voli (Solo Orly) & Hotel -->
+        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
+          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+            <span>✈️</span> Voli (Parigi Orly — ORY) &amp; Hotel
+          </h3>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-cream border border-sand rounded-xl p-3">
+                <div class="text-[11px] font-bold uppercase text-champagne mb-0.5">Andata • Wizz Air</div>
+                <div class="font-bold text-parisian">Lunedì 7 Dicembre</div>
+                <div class="text-slate-600">07:15 → 09:05 (Parigi Orly - ORY)</div>
+              </div>
+              <div class="bg-cream border border-sand rounded-xl p-3">
+                <div class="text-[11px] font-bold uppercase text-champagne mb-0.5">Ritorno • EasyJet</div>
+                <div class="font-bold text-parisian">Mercoledì 9 Dicembre</div>
+                <div class="text-slate-600">17:40 → 19:40 (Parigi Orly - ORY)</div>
+              </div>
+            </div>
+            <div class="bg-[#F5F7FA] border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-parisian">🏨 Hôtel du Levant</div>
+                <div class="text-slate-600">18 Rue de la Harpe, 75005 Paris</div>
+                <div class="text-xs text-slate-500 mt-0.5">Quartiere Latino • Vicino Châtelet &amp; Saint-Michel</div>
+              </div>
+              <a
+                href="${mapsDirUrl('Hôtel du Levant, 18 Rue de la Harpe, 75005 Paris')}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-parisian text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm shrink-0"
+              >
+                <span>🚇</span> Indicazioni Maps
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Come arrivare da/per Orly (Metro 14) -->
+        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
+          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+            <span>🚇</span> Da / Per Parigi Orly (ORY)
+          </h3>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200">
+              <div class="font-bold text-parisian mb-1 flex items-center gap-1.5">
+                ${badge('M14')} <span>Linea Automatica Diretta — 25 min</span>
+              </div>
+              <p class="leading-relaxed">Collega direttamente <strong>Aéroport d’Orly ↔ Châtelet</strong> in <strong>25 minuti</strong> (zero cambi). Da Châtelet arrivi all’Hôtel du Levant con <strong>8 min a piedi</strong> attraversando la Senna (oppure 1 fermata di ${badge('M4')} fino a <strong>Saint-Michel</strong>).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+              <strong>💡 Nota utile:</strong> Evita <em>Orlyval</em> perché costa extra e <strong>non è incluso</strong> nel pass Navigo Semaine. Usa sempre la ${badge('M14')}!
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Pass Consigliato -->
+        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5 mb-5">
+          <h3 class="font-serif text-lg font-bold text-parisian mb-1 flex items-center gap-2">
+            <span>🎫</span> Pass Consigliato
+          </h3>
+          <p class="text-xs text-emerald-700 font-semibold mb-3">Perfetto perché il 7 Dicembre è Lunedì!</p>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-bold text-parisian">Navigo Semaine (Zone 1–5)</span>
+              <span class="font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full text-xs">32,40€</span>
+            </div>
+            <p class="leading-relaxed">Valido dal <strong>lunedì alla domenica</strong> su tutte le zone (1–5). Include il <strong>100% della Metro 14 da/per Orly</strong> e tutte le metro/RER di Parigi. Caricabile direttamente su <strong>Apple Wallet</strong> o app <strong>Île-de-France Mobilités</strong>.</p>
+          </div>
+        </section>
+
+        <!-- Card 4: Orari Spettacoli Luci -->
+        ${renderLightsBanner()}
+
+        <!-- Card 5: Checklist Prenotazioni -->
+        <section class="bg-white rounded-2xl border border-sand shadow-sm p-4 sm:p-5">
+          <h3 class="font-serif text-lg font-bold text-parisian mb-3 flex items-center gap-2">
+            <span>✅</span> Checklist Prenotazioni
+          </h3>
+          <div class="space-y-2.5">
+            ${PRE_TRIP_CHECKLIST.map((item) => {
+              const checked = !!checklistState[item.id];
+              return `
+                <label class="flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-cream border-sand'} cursor-pointer select-none transition">
+                  <input type="checkbox" class="pre-checkbox mt-0.5 w-4 h-4 accent-emerald-600 rounded shrink-0" data-chk-id="${item.id}" ${checked ? 'checked' : ''} />
+                  <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-500' : 'text-parisian font-medium'}">${item.label}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 6. RENDER & EVENTS
+    // =========================================================================
+    function updateTabsUI() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === activeTab;
+        if (isActive) {
+          btn.classList.add('bg-parisian', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-parisian', 'hover:bg-sand/50');
+        } else {
+          btn.classList.remove('bg-parisian', 'text-white', 'shadow-sm');
+          btn.classList.add('text-parisian', 'hover:bg-sand/50');
+        }
+      });
+    }
+
+    function renderApp() {
+      updateTabsUI();
+      const container = document.getElementById('app-content');
+      if (activeTab === 'info') {
+        container.innerHTML = renderInfoView();
+      } else {
+        container.innerHTML = renderDayView(activeTab);
+      }
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('.stop-checkbox').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.id;
+          doneStops[id] = e.target.checked;
+          saveDoneStops();
+          showToast(e.target.checked ? 'Tappa completata! ✓' : 'Tappa rimossa dai completati');
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.pre-checkbox').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.chkId;
+          checklistState[id] = e.target.checked;
+          saveChecklist();
+          showToast('Checklist aggiornata');
+          renderApp();
+        });
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        try { localStorage.setItem('parigi2026_orly_tab', activeTab); } catch (e) {}
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Initial render
+    renderApp();
+  </script>
+</body>
+</html>
